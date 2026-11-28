@@ -1,0 +1,43 @@
+# ============================================================
+# 仓库级 .gitignore（两条实验线共用）
+# 注意：这里不能再出现 `*temp_cfg/` 一类的模式 —— MLP 分支的可运行配置
+#       就放在 MLP/lop/permuted_mnist/temp_cfg/*.json，必须入库。
+# ============================================================
+
+# ---- 运行产物（体积大、可重跑）----
+result/
+result*/
+models/
+nc3_saved_data/
+preprocessed_data/
+trajectory_maps/
+experiment_checkpoints/
+*.pt
+*.pth
+
+# ---- 数据集（体积大，由各分支自行下载）----
+data/
+*.pkl
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- 虚拟环境 / 编辑器 ----
+venv/
+venv_plnc/
+bin/
+lib/
+share/
+pyvenv.cfg
+.idea/
+.vscode/
+.DS_Store
+*cc.sh
